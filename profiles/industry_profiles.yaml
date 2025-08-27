@@ -1,0 +1,71 @@
+
+default:
+  benchmarks:
+    takt_fpy: 0.98           # Best-practice FPY
+    changeover_min: 10       # SMED best practice
+    inventory_turns: 8
+  lanes: ["Supplier","Inbound","Stores","Production","QA","Outbound","Customer"]
+  wastes:
+    - name: defects
+      questions:
+        - q: "What is current FPY (%) at the bottleneck?"
+          type: number
+          threshold: 98
+        - q: "Do you rework > 2% of output?"
+          type: bool
+    - name: waiting
+      questions:
+        - q: "Average queue/WIP before bottleneck (units)?"
+          type: number
+          threshold: 0
+        - q: "Do setups halt upstream > 10 minutes?"
+          type: bool
+    - name: inventory
+      questions:
+        - q: "Average days of FG inventory?"
+          type: number
+          threshold: 30
+        - q: "Any obsolete/slow-moving items > 5% of stock?"
+          type: bool
+    - name: motion
+      questions:
+        - q: "Manual handling events per unit (>3?)"
+          type: number
+          threshold: 3
+        - q: "Ergonomic risks observed?"
+          type: bool
+    - name: transportation
+      questions:
+        - q: "Transfers between buildings (>1?)"
+          type: number
+          threshold: 1
+        - q: "Forklift dependency for internal moves?"
+          type: bool
+    - name: overprocessing
+      questions:
+        - q: "Extra inspections / re-measurements?"
+          type: bool
+        - q: "Do customers pay for these extras?"
+          type: bool
+    - name: overproduction
+      questions:
+        - q: "Produce-to-forecast share (%)"
+          type: number
+          threshold: 50
+        - q: "Pull system/kanban in place?"
+          type: bool
+    - name: skills
+      questions:
+        - q: "Cross-trained operators at bottleneck (%)"
+          type: number
+          threshold: 70
+        - q: "Standard work visually controlled?"
+          type: bool
+
+defense_unmanned:
+  inherits: default
+  benchmarks:
+    takt_fpy: 0.995
+    changeover_min: 5
+    inventory_turns: 12
+  lanes: ["Supplier","QA Incoming","Stores (ESD)","Subassembly","Integration","Test & Cal","Packaging","Outbound","Customer"]
